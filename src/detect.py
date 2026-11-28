@@ -60,7 +60,7 @@ def run_detection(db: Path = DB_PATH, **kwargs) -> pd.DataFrame:
     alerts = detect(baseline, **kwargs)
     alerts["alert_date"] = pd.to_datetime(alerts["alert_date"]).dt.date
     con.register("alerts_df", alerts)
-    con.execute("create or replace table ward.alerts as select * from alerts_df")
+    con.execute("create or replace table ward.alerts as select * from alerts_df").fetchall()
     con.close()
     return alerts
 
