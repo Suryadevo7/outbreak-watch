@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: visits_deidentified
+    description: De-identified visit-level records for analysis.
+    columns:
+      - name: patient_key
+        data_tests: [not_null]
+      - name: zip3
+        data_tests:
+          - not_null
+          - three_digits
+      - name: age_group
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["00-04", "05-17", "18-44", "45-64", "65+"]
