@@ -42,8 +42,12 @@ def detect(baseline: pd.DataFrame, sigma: float = SIGMA, consecutive: int = CONS
     # new episode whenever the gap to the previous alert in the series is > 1 day
     gap = alerts.groupby(["region", "category"])["visit_date"].diff().dt.days
     new_ep = gap.isna() | (gap > 1)
-    alerts["episode_id"] = new_ep.cumsum().astype(int)
-    alerts["episode_id"] = "EP" + alerts["episode_id"].astype(str).str.zfill(3)
+    ep_key = new_ep.cumsum()
+    # number episodes in chronological order of their first alert day
+    first_day = alerts.groupby(ep_key)["visit_date"].transform("min")
+    order = first_day.rank(method="dense").astype(int)
+    alerts["episode_id"] = "EP" + order.astype(str).str.zfill(3)
+    alerts = alerts.sort_values(["visit_date", "region", "category"])
     alerts["alert_id"] = ("AL-" + alerts["region"].str[-1] + "-" + alerts["category"].str[:4]
                           + "-" + alerts["visit_date"].dt.strftime("%Y%m%d"))
     cols = ["alert_id", "episode_id", "visit_date", "region", "category", "visit_count",
