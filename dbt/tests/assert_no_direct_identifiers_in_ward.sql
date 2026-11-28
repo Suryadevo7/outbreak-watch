@@ -1,3 +1,4 @@
+-- depends_on: {{ ref("daily_counts") }} {{ ref("baseline") }}
 -- depends_on: {{ ref("visits_deidentified") }}
 -- Fails if any ward table exposes a column that is a direct identifier.
 select table_name, column_name
