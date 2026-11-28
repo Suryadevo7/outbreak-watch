@@ -1,0 +1,9 @@
+hospital_id,hospital_name,region
+H01,Northgate General Hospital,region_1
+H02,Riverside Medical Center,region_1
+H03,Lakeside Community Hospital,region_2
+H04,Harbor View Hospital,region_2
+H05,Pinecrest Regional,region_3
+H06,Summit Health,region_4
+H07,Valley Memorial Hospital,region_4
+H08,Eastfield Hospital,region_5

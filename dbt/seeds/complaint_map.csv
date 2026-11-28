@@ -1,0 +1,15 @@
+raw_value,category
+respiratory,respiratory
+gastrointestinal,gastrointestinal
+fever,fever
+injury,injury
+other,other
+resp,respiratory
+gi,gastrointestinal
+fev,fever
+inj,injury
+oth,other
+respiratory illness,respiratory
+gastro / vomiting,gastrointestinal
+febrile,fever
+trauma,injury

@@ -1,0 +1,31 @@
+name: outbreak_watch
+version: "1.0.0"
+config-version: 2
+profile: outbreak_watch
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  period_start: "2024-12-01"
+  period_end: "2025-11-30"
+
+models:
+  outbreak_watch:
+    intake:
+      +schema: intake
+      +materialized: view
+    triage:
+      +schema: triage
+      +materialized: table
+    ward:
+      +schema: ward
+      +materialized: table
+
+seeds:
+  outbreak_watch:
+    +schema: reference

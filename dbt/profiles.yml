@@ -1,0 +1,7 @@
+outbreak_watch:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('OUTBREAK_DB', '../data/outbreak.duckdb') }}"
+      threads: 4

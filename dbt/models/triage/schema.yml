@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: visits_validated
+    description: Every intake row, standardized, with validation_reason (null = good).
+    columns:
+      - name: intake_row_id
+        data_tests: [unique, not_null]
+
+  - name: visits_clean
+    description: Valid, de-duplicated visits in one standard format.
+    columns:
+      - name: intake_row_id
+        data_tests: [unique, not_null]
+      - name: visit_id
+        data_tests: [unique, not_null]
+      - name: hospital_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('hospitals')
+                field: hospital_id
+      - name: visit_date
+        data_tests: [not_null]
+      - name: category
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [respiratory, gastrointestinal, fever, injury, other]
+      - name: reporting_delay_days
+        data_tests: [not_null]
+
+  - name: quarantine
+    description: Rejected intake rows, raw values as received, with a reason.
+    columns:
+      - name: intake_row_id
+        data_tests: [unique, not_null]
+      - name: reason
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [missing_visit_id, missing_visit_date, unparseable_visit_date,
+                         visit_date_after_ingest, visit_date_out_of_period, unknown_hospital,
+                         missing_patient_id, unknown_complaint, invalid_age, invalid_zip,
+                         duplicate_exact, duplicate_resubmitted]
+
+seeds:
+  - name: hospital_aliases
+    columns:
+      - name: alias
+        data_tests: [unique, not_null]
